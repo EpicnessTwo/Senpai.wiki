@@ -18,6 +18,19 @@ Next, you're going to want to add plugins that this one can call by making a fun
 
 Using that above, you are loading the plugins "Command", "Send", and "Permission".
 
+Now, you are going to want to create something here! E.G. a command!
 
+    public function onCommandSomething()
+    {
+        $event = $this->getEvent();
+	$source = $event->getSource();
+	$nick = $event->getNick();
+	$hostmask = explode("!", $this->event->getHostmask());
+	$hostmask = $hostmask[1];        
+
+        $this->plugin->send->send($source, "Hello, World!", $nick);
+    }
+
+There you go! You have a command!
 
 To be continued!
